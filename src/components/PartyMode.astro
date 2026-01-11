@@ -1,0 +1,422 @@
+---
+// Party mode easter egg - click profile 3 times to activate!
+---
+
+<div id="party-overlay" class="party-overlay hidden">
+  <canvas id="confetti-canvas"></canvas>
+  <div id="laser-container">
+    <div class="laser laser-1"></div>
+    <div class="laser laser-2"></div>
+    <div class="laser laser-3"></div>
+    <div class="laser laser-4"></div>
+    <div class="laser laser-5"></div>
+    <div class="laser laser-6"></div>
+    <div class="laser laser-7"></div>
+    <div class="laser laser-8"></div>
+  </div>
+  <div class="spotlight spotlight-1"></div>
+  <div class="spotlight spotlight-2"></div>
+  <div class="spotlight spotlight-3"></div>
+</div>
+
+<style>
+  .party-overlay {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+    overflow: hidden;
+  }
+
+  .party-overlay.hidden {
+    display: none;
+  }
+
+  #confetti-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Lasers - more intense */
+  #laser-container {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+
+  .laser {
+    position: absolute;
+    width: 5px;
+    height: 200vh;
+    background: linear-gradient(to bottom,
+      transparent 0%,
+      var(--laser-color) 20%,
+      white 50%,
+      var(--laser-color) 80%,
+      transparent 100%
+    );
+    opacity: 0;
+    filter: blur(1px);
+    box-shadow: 0 0 15px var(--laser-color), 0 0 30px var(--laser-color);
+    transform-origin: top center;
+  }
+
+  /* Left side lasers - sweep right */
+  .laser-1 { --laser-color: #ff0080; left: 0%; animation: laser-sweep-right 1.5s ease-in-out infinite; }
+  .laser-2 { --laser-color: #00ff00; left: 10%; animation: laser-sweep-right 1.8s ease-in-out infinite 0.2s; }
+
+  /* Right side lasers - sweep left */
+  .laser-3 { --laser-color: #00ffff; right: 0%; left: auto; animation: laser-sweep-left 1.6s ease-in-out infinite 0.1s; }
+  .laser-4 { --laser-color: #ff00ff; right: 10%; left: auto; animation: laser-sweep-left 1.4s ease-in-out infinite 0.3s; }
+
+  /* Center lasers - fan out */
+  .laser-5 { --laser-color: #ffff00; left: 50%; animation: laser-fan-left 2s ease-in-out infinite; }
+  .laser-6 { --laser-color: #ff4400; left: 50%; animation: laser-fan-right 2s ease-in-out infinite 0.1s; }
+
+  /* Crossing lasers */
+  .laser-7 { --laser-color: #00ff80; left: 25%; animation: laser-cross-1 1.2s ease-in-out infinite; }
+  .laser-8 { --laser-color: #8000ff; left: 75%; animation: laser-cross-2 1.2s ease-in-out infinite; }
+
+  @keyframes laser-sweep-right {
+    0%, 100% {
+      opacity: 0;
+      transform: rotate(-60deg);
+    }
+    20%, 80% {
+      opacity: 0.9;
+    }
+    50% {
+      opacity: 1;
+      transform: rotate(40deg);
+    }
+  }
+
+  @keyframes laser-sweep-left {
+    0%, 100% {
+      opacity: 0;
+      transform: rotate(60deg);
+    }
+    20%, 80% {
+      opacity: 0.9;
+    }
+    50% {
+      opacity: 1;
+      transform: rotate(-40deg);
+    }
+  }
+
+  @keyframes laser-fan-left {
+    0%, 100% {
+      opacity: 0;
+      transform: rotate(0deg);
+    }
+    25% {
+      opacity: 1;
+      transform: rotate(-50deg);
+    }
+    50% {
+      opacity: 0.5;
+      transform: rotate(-25deg);
+    }
+    75% {
+      opacity: 1;
+      transform: rotate(-60deg);
+    }
+  }
+
+  @keyframes laser-fan-right {
+    0%, 100% {
+      opacity: 0;
+      transform: rotate(0deg);
+    }
+    25% {
+      opacity: 1;
+      transform: rotate(50deg);
+    }
+    50% {
+      opacity: 0.5;
+      transform: rotate(25deg);
+    }
+    75% {
+      opacity: 1;
+      transform: rotate(60deg);
+    }
+  }
+
+  @keyframes laser-cross-1 {
+    0%, 100% {
+      opacity: 0;
+      transform: rotate(-70deg);
+    }
+    50% {
+      opacity: 1;
+      transform: rotate(70deg);
+    }
+  }
+
+  @keyframes laser-cross-2 {
+    0%, 100% {
+      opacity: 0;
+      transform: rotate(70deg);
+    }
+    50% {
+      opacity: 1;
+      transform: rotate(-70deg);
+    }
+  }
+
+  /* Spotlights */
+  .spotlight {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    filter: blur(80px);
+    animation: spotlight-pulse 0.3s ease-in-out infinite;
+  }
+
+  .spotlight-1 {
+    background: rgba(255, 0, 128, 0.6);
+    top: 20%;
+    left: 10%;
+    animation-delay: 0s;
+  }
+
+  .spotlight-2 {
+    background: rgba(0, 255, 255, 0.6);
+    top: 40%;
+    right: 10%;
+    animation-delay: 0.15s;
+  }
+
+  .spotlight-3 {
+    background: rgba(128, 0, 255, 0.6);
+    bottom: 20%;
+    left: 40%;
+    animation-delay: 0.1s;
+  }
+
+  @keyframes spotlight-pulse {
+    0%, 100% {
+      opacity: 0.3;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.8;
+      transform: scale(1.3);
+    }
+  }
+
+  /* PULSING profile - fast beat */
+  :global(.headbanging) {
+    animation: pulse-beat 0.2s ease-in-out infinite !important;
+    filter: drop-shadow(0 0 20px #ff00ff) drop-shadow(0 0 40px #00ffff) !important;
+  }
+
+  @keyframes pulse-beat {
+    0%, 100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.15);
+    }
+  }
+
+  /* Intense strobe */
+  :global(.rave-strobe)::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    animation: rave-flash 0.1s steps(1) infinite;
+    z-index: 9998;
+  }
+
+  @keyframes rave-flash {
+    0% { background: rgba(255, 0, 128, 0.15); }
+    25% { background: rgba(0, 255, 255, 0.15); }
+    50% { background: rgba(128, 0, 255, 0.15); }
+    75% { background: rgba(255, 255, 0, 0.15); }
+    100% { background: rgba(0, 255, 0, 0.15); }
+  }
+
+  /* Pulsing border on profile during rave */
+  :global(.headbanging)::after {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    background: conic-gradient(#ff0080, #00ffff, #ff00ff, #ffff00, #00ff00, #ff0080);
+    animation: border-spin 0.5s linear infinite;
+    z-index: -1;
+  }
+</style>
+
+<script>
+  let clickCount = 0;
+  let clickTimer: ReturnType<typeof setTimeout> | null = null;
+  let partyActive = false;
+
+  // Confetti system using canvas for better performance
+  class ConfettiSystem {
+    canvas: HTMLCanvasElement;
+    ctx: CanvasRenderingContext2D;
+    particles: any[] = [];
+    colors = ['#ff0080', '#00ff00', '#00ffff', '#ff00ff', '#ffff00', '#ff4400', '#00ff80', '#8000ff', '#ffffff'];
+    animationId: number | null = null;
+
+    constructor(canvas: HTMLCanvasElement) {
+      this.canvas = canvas;
+      this.ctx = canvas.getContext('2d')!;
+      this.resize();
+      window.addEventListener('resize', () => this.resize());
+    }
+
+    resize() {
+      this.canvas.width = window.innerWidth;
+      this.canvas.height = window.innerHeight;
+    }
+
+    createBurst(count: number) {
+      for (let i = 0; i < count; i++) {
+        this.particles.push({
+          x: Math.random() * this.canvas.width,
+          y: -20,
+          vx: (Math.random() - 0.5) * 8,
+          vy: Math.random() * 6 + 4,
+          color: this.colors[Math.floor(Math.random() * this.colors.length)],
+          size: Math.random() * 12 + 6,
+          rotation: Math.random() * 360,
+          rotationSpeed: (Math.random() - 0.5) * 15,
+          shape: Math.floor(Math.random() * 3), // 0=square, 1=circle, 2=triangle
+          gravity: 0.2,
+          drag: 0.99,
+          wobble: Math.random() * 10,
+          wobbleSpeed: Math.random() * 0.3
+        });
+      }
+    }
+
+    update() {
+      this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+
+      this.particles = this.particles.filter(p => {
+        p.vy += p.gravity;
+        p.vx *= p.drag;
+        p.x += p.vx + Math.sin(p.wobble) * 2;
+        p.y += p.vy;
+        p.rotation += p.rotationSpeed;
+        p.wobble += p.wobbleSpeed;
+
+        if (p.y > this.canvas.height + 50) return false;
+
+        this.ctx.save();
+        this.ctx.translate(p.x, p.y);
+        this.ctx.rotate(p.rotation * Math.PI / 180);
+        this.ctx.fillStyle = p.color;
+        this.ctx.shadowColor = p.color;
+        this.ctx.shadowBlur = 10;
+
+        if (p.shape === 0) {
+          this.ctx.fillRect(-p.size/2, -p.size/2, p.size, p.size);
+        } else if (p.shape === 1) {
+          this.ctx.beginPath();
+          this.ctx.arc(0, 0, p.size/2, 0, Math.PI * 2);
+          this.ctx.fill();
+        } else {
+          this.ctx.beginPath();
+          this.ctx.moveTo(0, -p.size/2);
+          this.ctx.lineTo(p.size/2, p.size/2);
+          this.ctx.lineTo(-p.size/2, p.size/2);
+          this.ctx.closePath();
+          this.ctx.fill();
+        }
+
+        this.ctx.restore();
+        return true;
+      });
+
+      this.animationId = requestAnimationFrame(() => this.update());
+    }
+
+    start() {
+      if (!this.animationId) {
+        this.update();
+      }
+    }
+
+    stop() {
+      if (this.animationId) {
+        cancelAnimationFrame(this.animationId);
+        this.animationId = null;
+      }
+      this.particles = [];
+      this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+    }
+  }
+
+  let confetti: ConfettiSystem | null = null;
+
+  function startParty() {
+    if (partyActive) return;
+    partyActive = true;
+
+    const overlay = document.getElementById('party-overlay');
+    const canvas = document.getElementById('confetti-canvas') as HTMLCanvasElement;
+    const profileImg = document.querySelector('.profile-image');
+    const body = document.body;
+
+    if (overlay) overlay.classList.remove('hidden');
+    if (profileImg) profileImg.classList.add('headbanging');
+    body.classList.add('rave-strobe');
+
+    // Initialize confetti
+    if (canvas) {
+      confetti = new ConfettiSystem(canvas);
+      confetti.start();
+
+      // Burst confetti repeatedly
+      const burstInterval = setInterval(() => {
+        confetti?.createBurst(50);
+      }, 200);
+
+      // Initial big burst
+      confetti.createBurst(100);
+
+      // Stop after 3.5 seconds
+      setTimeout(() => {
+        clearInterval(burstInterval);
+        if (overlay) overlay.classList.add('hidden');
+        if (profileImg) profileImg.classList.remove('headbanging');
+        body.classList.remove('rave-strobe');
+        confetti?.stop();
+        partyActive = false;
+      }, 3500);
+    }
+  }
+
+  // Listen for clicks on profile image
+  document.addEventListener('DOMContentLoaded', () => {
+    const profileImg = document.querySelector('.profile-image');
+
+    if (profileImg) {
+      profileImg.style.cursor = 'pointer';
+
+      profileImg.addEventListener('click', () => {
+        clickCount++;
+
+        if (clickTimer) clearTimeout(clickTimer);
+        clickTimer = setTimeout(() => {
+          clickCount = 0;
+        }, 1000);
+
+        if (clickCount >= 3) {
+          clickCount = 0;
+          startParty();
+        }
+      });
+    }
+  });
+</script>

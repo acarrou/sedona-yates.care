@@ -1,0 +1,22 @@
+{
+  "name": "sedona-site",
+  "type": "module",
+  "version": "0.0.1",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "^5.2.8",
+    "@iconify-json/carbon": "^1.2.15",
+    "@iconify-json/mdi": "^1.2.3",
+    "@tailwindcss/vite": "^4.1.18",
+    "astro": "^5.16.8",
+    "astro-icon": "^1.1.5",
+    "astro-seo": "^0.8.4",
+    "daisyui": "^5.5.14",
+    "tailwindcss": "^4.1.18"
+  }
+}

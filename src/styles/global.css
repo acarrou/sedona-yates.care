@@ -1,0 +1,118 @@
+@import "tailwindcss";
+@plugin "daisyui";
+
+/* Custom warm/soft theme for Sedona's healthcare portfolio */
+@theme {
+  /* Warm, soft color palette */
+  --color-primary: #e8a4b8;
+  --color-primary-content: #1a1a1a;
+  --color-secondary: #b8d4e3;
+  --color-secondary-content: #1a1a1a;
+  --color-accent: #d4c4a8;
+  --color-accent-content: #1a1a1a;
+  --color-neutral: #f5f0eb;
+  --color-neutral-content: #3d3d3d;
+  --color-base-100: #fdfbf9;
+  --color-base-200: #f8f4f0;
+  --color-base-300: #efe8e0;
+  --color-base-content: #3d3d3d;
+
+  /* Warm rose for emphasis */
+  --color-rose: #e8a4b8;
+  --color-rose-light: #f2d0db;
+  --color-rose-dark: #c78a9c;
+
+  /* Soft teal for healthcare feel */
+  --color-teal: #b8d4e3;
+  --color-teal-light: #d4e8f2;
+  --color-teal-dark: #8fb8cc;
+
+  /* Warm neutrals */
+  --color-cream: #fdfbf9;
+  --color-sand: #efe8e0;
+  --color-warm-gray: #6b6560;
+}
+
+/* DaisyUI theme customization */
+:root {
+  --rounded-box: 1rem;
+  --rounded-btn: 0.5rem;
+  --animation-btn: 0.25s;
+  --animation-input: 0.2s;
+  --btn-focus-scale: 0.98;
+}
+
+/* Font family */
+@import "@fontsource-variable/dm-sans";
+
+body {
+  font-family: "DM Sans Variable", system-ui, sans-serif;
+  background: linear-gradient(135deg, #fdfbf9 0%, #f8f4f0 50%, #efe8e0 100%);
+  min-height: 100vh;
+}
+
+/* Fade in animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-out forwards;
+}
+
+/* Staggered animation for sections */
+.stagger-item {
+  opacity: 0;
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+.stagger-item:nth-child(1) { animation-delay: 0.05s; }
+.stagger-item:nth-child(2) { animation-delay: 0.1s; }
+.stagger-item:nth-child(3) { animation-delay: 0.15s; }
+.stagger-item:nth-child(4) { animation-delay: 0.2s; }
+.stagger-item:nth-child(5) { animation-delay: 0.25s; }
+.stagger-item:nth-child(6) { animation-delay: 0.3s; }
+
+/* Smooth transitions */
+a, button, .btn, .collapse {
+  transition: all 0.2s ease;
+}
+
+/* Smooth scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom card styling */
+.card-warm {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(232, 164, 184, 0.2);
+}
+
+/* Content prose styling */
+.prose ul {
+  list-style-type: disc;
+  padding-left: 1.25rem;
+}
+
+.prose li {
+  margin-bottom: 0.5rem;
+}
+
+/* Profile image styling */
+.profile-image {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(232, 164, 184, 0.4);
+  box-shadow: 0 4px 16px rgba(232, 164, 184, 0.2);
+}

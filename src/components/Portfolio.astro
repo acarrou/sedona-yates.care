@@ -1,0 +1,95 @@
+---
+import Card from "./Card.astro";
+import Dropdown from "./Dropdown.astro";
+
+import * as about from "../content/about/about.md";
+const jobs = await Astro.glob("../content/jobs/*.md");
+const education = await Astro.glob("../content/education/*.md");
+const skills = await Astro.glob("../content/skills/*.md");
+const certifications = await Astro.glob("../content/certifications/*.md");
+
+// Sort jobs by order (frontmatter)
+jobs.sort((a, b) => (a.frontmatter.order || 0) - (b.frontmatter.order || 0));
+education.sort((a, b) => (a.frontmatter.order || 0) - (b.frontmatter.order || 0));
+---
+
+<div class="space-y-3 pb-8">
+  <!-- About Section -->
+  <Dropdown title="About Me" icon="heart" defaultOpen={true}>
+    <div class="prose prose-sm max-w-none text-warm-gray/80" set:html={about.compiledContent()} />
+  </Dropdown>
+
+  <!-- Work Experience -->
+  <Dropdown title="Work Experience" icon="briefcase">
+    {jobs.map((item) => (
+      <Card
+        title={item.frontmatter.title}
+        timeframe={item.frontmatter.date}
+        description={item.compiledContent()}
+        tags={item.frontmatter.tags}
+        org={item.frontmatter.org}
+        location={item.frontmatter.location}
+      />
+    ))}
+  </Dropdown>
+
+  <!-- Education -->
+  <Dropdown title="Education" icon="academic">
+    {education.map((item) => (
+      <Card
+        title={item.frontmatter.title}
+        timeframe={item.frontmatter.date}
+        description={item.compiledContent()}
+        tags={item.frontmatter.tags}
+        org={item.frontmatter.org}
+        location={item.frontmatter.location}
+      />
+    ))}
+  </Dropdown>
+
+  <!-- Certifications -->
+  <Dropdown title="Certifications & Training" icon="badge">
+    {certifications.map((item) => (
+      <Card
+        title={item.frontmatter.title}
+        timeframe={item.frontmatter.date}
+        description={item.compiledContent()}
+        org={item.frontmatter.org}
+        location={item.frontmatter.location}
+      />
+    ))}
+  </Dropdown>
+
+  <!-- Skills -->
+  <Dropdown title="Skills & Expertise" icon="sparkles">
+    {skills.map((item) => (
+      <Card
+        title={item.frontmatter.title}
+        description={item.compiledContent()}
+      />
+    ))}
+  </Dropdown>
+
+  <!-- What I'm Looking For -->
+  <Dropdown title="What I'm Looking For" icon="star">
+    <div class="card-warm rounded-xl p-5">
+      <div class="prose prose-sm max-w-none text-warm-gray/80">
+        <p class="font-medium text-warm-gray">
+          I'm actively seeking entry-level healthcare positions where I can apply my emergency medical experience while continuing my nursing education.
+        </p>
+        <p><strong>Positions I'm interested in:</strong></p>
+        <ul>
+          <li>Medical Assistant</li>
+          <li>Patient Care Technician / CNA</li>
+          <li>Clinical Support Specialist</li>
+          <li>Emergency Room Technician</li>
+          <li>Medical Office Assistant</li>
+          <li>Home Health Aide</li>
+        </ul>
+        <p>
+          I'm available for part-time, full-time, or per diem positions and am flexible with scheduling around my nursing program. I'm ready to start immediately and eager to grow with an organization that values both patient care and professional development.
+        </p>
+      </div>
+    </div>
+  </Dropdown>
+</div>

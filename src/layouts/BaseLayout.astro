@@ -1,0 +1,61 @@
+---
+import { SEO } from "astro-seo";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import WarmBackground from "../components/WarmBackground.astro";
+import PartyMode from "../components/PartyMode.astro";
+import "../styles/global.css";
+
+const siteUrl = Astro.site?.toString() || "https://sedonayates.com";
+const url = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() : siteUrl;
+---
+
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <SEO
+      title="Sedona Yates | Nursing Student & EMT"
+      description="Nursing student with EMT certification and real-world emergency medical experience. Seeking entry-level healthcare positions in patient care, clinical support, and medical assisting."
+      canonical={url}
+      openGraph={{
+        basic: {
+          url: url,
+          title: "Sedona Yates | Nursing Student & EMT",
+          type: "website",
+          image: `${siteUrl}profile.png`,
+        },
+        optional: {
+          description: "Nursing student with EMT certification seeking entry-level healthcare positions. Real-world emergency medical experience.",
+          siteName: "Sedona Yates",
+        },
+      }}
+      twitter={{
+        card: "summary",
+        title: "Sedona Yates | Nursing Student & EMT",
+        description: "Nursing student with EMT certification seeking entry-level healthcare positions. Real-world emergency medical experience.",
+        image: `${siteUrl}profile.png`,
+      }}
+      extend={{
+        link: [{ rel: "icon", href: "/favicon.png" }],
+        meta: [
+          { name: "author", content: "Sedona Yates" },
+          { name: "keywords", content: "nursing student, EMT, entry-level healthcare, patient care, medical assistant, clinical support, CNA, healthcare jobs" },
+        ],
+      }}
+    />
+    <title>Sedona Yates | Nursing Student & EMT</title>
+  </head>
+  <body class="flex flex-col min-h-screen">
+    <WarmBackground />
+    <PartyMode />
+    <Header />
+    <main class="mx-auto max-w-4xl px-4 animate-fade-in flex-grow">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>
