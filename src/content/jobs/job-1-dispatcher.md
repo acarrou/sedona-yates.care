@@ -2,7 +2,7 @@
 title: "911 Dispatcher"
 org: "San Mateo County"
 location: "Redwood City, CA"
-date: "January 2023 - Present"
+date: "January 2023 - October 2025"
 order: 1
 tags: ["Medical Triage", "Patient Assessment", "Crisis Communication", "Healthcare Coordination"]
 ---
